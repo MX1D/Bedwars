@@ -1,0 +1,235 @@
+# prices are written as "4 iron", with iron, gold, diamond or emerald
+# TEAM_ in front of a material gives it the color of the team, for example TEAM_WOOL
+# kinds: item (default), armor (kept until the game ends), tool (kept, loses one level per death)
+
+# four rows of seven, "-" leaves a slot empty
+quick-buy:
+  - wool
+  - stone-sword
+  - chain-armor
+  - pickaxe
+  - bow
+  - speed-potion
+  - tnt
+  - planks
+  - iron-sword
+  - iron-armor
+  - axe
+  - arrows
+  - jump-potion
+  - fireball
+  - glass
+  - diamond-sword
+  - diamond-armor
+  - shears
+  - ladder
+  - golden-apple
+  - bridge-egg
+  - end-stone
+  - knockback-stick
+  - obsidian
+  - ender-pearl
+  - water-bucket
+  - '-'
+  - '-'
+
+categories:
+  blocks:
+    name: <yellow>Blocks
+    icon: BRICKS
+    items:
+      wool:
+        name: <white>Wool
+        lore: ['<gray>Fast to place, fast to lose.']
+        material: TEAM_WOOL
+        amount: 16
+        price: 4 iron
+      planks:
+        name: <white>Oak Planks
+        lore: ['<gray>Solid cover, but bring no axe near it.']
+        material: OAK_PLANKS
+        amount: 16
+        price: 4 gold
+      glass:
+        name: <white>Blast Glass
+        lore: ['<gray>Explosions do nothing to it.']
+        material: TEAM_STAINED_GLASS
+        amount: 4
+        price: 14 iron
+      end-stone:
+        name: <white>End Stone
+        lore: ['<gray>The standard answer to a pickaxe.']
+        material: END_STONE
+        amount: 12
+        price: 24 iron
+      ladder:
+        name: <white>Ladder
+        lore: ['<gray>For the way back up.']
+        material: LADDER
+        amount: 8
+        price: 4 iron
+      obsidian:
+        name: <white>Obsidian
+        lore: ['<gray>Buys your bed a lot of time.']
+        material: OBSIDIAN
+        amount: 4
+        price: 4 emerald
+
+  melee:
+    name: <yellow>Melee
+    icon: IRON_SWORD
+    items:
+      stone-sword:
+        name: <white>Stone Sword
+        lore: ['<gray>A small step up from wood.']
+        material: STONE_SWORD
+        price: 10 iron
+      iron-sword:
+        name: <white>Iron Sword
+        lore: ['<gray>Settles most early fights.']
+        material: IRON_SWORD
+        price: 7 gold
+      diamond-sword:
+        name: <white>Diamond Sword
+        lore: ['<gray>Expensive, and worth it.']
+        material: DIAMOND_SWORD
+        price: 4 emerald
+      knockback-stick:
+        name: <white>Shoving Stick
+        lore: ['<gray>Best used close to an edge.']
+        material: STICK
+        price: 5 gold
+        enchants: { knockback: 1 }
+
+  armor:
+    name: <yellow>Armor
+    icon: CHAINMAIL_BOOTS
+    items:
+      chain-armor:
+        name: <white>Chain Armor
+        lore: ['<gray>Leggings and boots, yours for the whole game.']
+        kind: armor
+        material: CHAINMAIL_BOOTS
+        price: 30 iron
+      iron-armor:
+        name: <white>Iron Armor
+        lore: ['<gray>Leggings and boots, yours for the whole game.']
+        kind: armor
+        material: IRON_BOOTS
+        price: 12 gold
+      diamond-armor:
+        name: <white>Diamond Armor
+        lore: ['<gray>Leggings and boots, yours for the whole game.']
+        kind: armor
+        material: DIAMOND_BOOTS
+        price: 6 emerald
+
+  tools:
+    name: <yellow>Tools
+    icon: STONE_PICKAXE
+    items:
+      pickaxe:
+        name: <white>Pickaxe
+        lore: ['<gray>Gets better every time you buy it.', '<gray>Drops one level when you die.']
+        kind: tool
+        tiers:
+          - { material: WOODEN_PICKAXE, price: 10 iron, enchants: { efficiency: 1 } }
+          - { material: STONE_PICKAXE, price: 10 iron, enchants: { efficiency: 2 } }
+          - { material: IRON_PICKAXE, price: 4 gold, enchants: { efficiency: 2 } }
+          - { material: DIAMOND_PICKAXE, price: 7 gold, enchants: { efficiency: 3 } }
+      axe:
+        name: <white>Axe
+        lore: ['<gray>Gets better every time you buy it.', '<gray>Drops one level when you die.']
+        kind: tool
+        tiers:
+          - { material: WOODEN_AXE, price: 10 iron, enchants: { efficiency: 1 } }
+          - { material: STONE_AXE, price: 10 iron, enchants: { efficiency: 1 } }
+          - { material: IRON_AXE, price: 4 gold, enchants: { efficiency: 2 } }
+          - { material: DIAMOND_AXE, price: 7 gold, enchants: { efficiency: 3 } }
+      shears:
+        name: <white>Shears
+        lore: ['<gray>Cuts wool in no time. Never lost.']
+        kind: tool
+        material: SHEARS
+        price: 20 iron
+
+  ranged:
+    name: <yellow>Ranged
+    icon: BOW
+    items:
+      arrows:
+        name: <white>Arrows
+        material: ARROW
+        amount: 8
+        price: 2 gold
+      bow:
+        name: <white>Bow
+        lore: ['<gray>Keeps people off your bridge.']
+        material: BOW
+        price: 12 gold
+      strong-bow:
+        name: <white>Strong Bow
+        lore: ['<gray>Hits harder.']
+        material: BOW
+        price: 22 gold
+        enchants: { power: 1 }
+      punch-bow:
+        name: <white>Heavy Bow
+        lore: ['<gray>Hits harder and pushes back.']
+        material: BOW
+        price: 6 emerald
+        enchants: { power: 1, punch: 1 }
+
+  potions:
+    name: <yellow>Potions
+    icon: BREWING_STAND
+    items:
+      speed-potion:
+        name: <white>Runner's Brew
+        lore: ['<gray>Speed II for 45 seconds.']
+        material: POTION
+        price: 1 emerald
+        effect: { type: speed, level: 2, seconds: 45 }
+      jump-potion:
+        name: <white>Leaper's Brew
+        lore: ['<gray>Jump Boost V for 45 seconds.']
+        material: POTION
+        price: 1 emerald
+        effect: { type: jump_boost, level: 5, seconds: 45 }
+
+  extras:
+    name: <yellow>Extras
+    icon: TNT
+    items:
+      golden-apple:
+        name: <white>Golden Apple
+        material: GOLDEN_APPLE
+        price: 3 gold
+      fireball:
+        name: <white>Fireball
+        lore: ['<gray>Right click to throw it.', '<gray>Throw it at your feet to fly.']
+        material: FIRE_CHARGE
+        price: 40 iron
+        special: fireball
+      tnt:
+        name: <white>TNT
+        lore: ['<gray>Lights itself when placed.']
+        material: TNT
+        price: 5 gold
+        special: tnt
+      bridge-egg:
+        name: <white>Bridge Egg
+        lore: ['<gray>Leaves a path of wool behind it.']
+        material: EGG
+        price: 1 emerald
+        special: bridge-egg
+      ender-pearl:
+        name: <white>Ender Pearl
+        lore: ['<gray>The short way to an enemy bed.']
+        material: ENDER_PEARL
+        price: 4 emerald
+      water-bucket:
+        name: <white>Water Bucket
+        lore: ['<gray>Slows down intruders and TNT. One use.']
+        material: WATER_BUCKET
+        price: 3 gold

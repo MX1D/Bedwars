@@ -1,0 +1,13 @@
+name: Bedwars
+version: '${version}'
+main: net.mx1d.bedwars.Bedwars
+api-version: '26.3'
+author: MX1D
+description: Bedwars for one server with as many arenas as you like
+permissions:
+  bedwars.play:
+    description: Join and watch games
+    default: true
+  bedwars.admin:
+    description: Set up arenas and control running games
+    default: op

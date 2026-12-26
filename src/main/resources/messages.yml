@@ -1,0 +1,308 @@
+# MiniMessage format, see https://docs.papermc.io/adventure/minimessage/format
+# leave a chat message empty to turn it off
+# a message ending in -one is used instead of the one above it when the number is 1
+prefix: '<gradient:#ff6b5e:#ffb35c><b>Bedwars</b></gradient> <dark_gray>|</dark_gray> '
+
+teams:
+  red: Red
+  blue: Blue
+  green: Green
+  yellow: Yellow
+  aqua: Aqua
+  white: White
+  pink: Pink
+  gray: Gray
+
+modes:
+  1: <yellow>Solo
+  2: <yellow>Duos
+  3: <yellow>Trios
+  4: <yellow>Squads
+
+resources:
+  iron: <white><amount> iron
+  gold: <gold><amount> gold
+  diamond: <aqua><amount> diamond
+  diamonds: <aqua><amount> diamonds
+  emerald: <green><amount> emerald
+  emeralds: <green><amount> emeralds
+
+lobby:
+  preparing: '<prefix><gray>Getting <white><arena></white> ready, you join as soon as it is loaded.'
+  joined: '<white><player></white> <gray>joined <dark_gray>(<players>/<max>)'
+  left: '<white><player></white> <gray>left <dark_gray>(<players>/<max>)'
+  countdown: '<gray>The game starts in <yellow><seconds></yellow> seconds.'
+  countdown-one: '<gray>The game starts in <yellow><seconds></yellow> second.'
+  cancelled: '<red>Not enough players, waiting for more.'
+  team-item: '<yellow>Choose a team'
+  leave-item: '<red>Leave'
+  team-title: Choose a team
+  team-lore: ['<gray><players> of <max> places taken']
+  team-lore-one: ['<gray><players> of <max> place taken']
+  team-player: '<dark_gray>- <white><player>'
+  team-picked: '<gray>You will play for <team>.'
+  team-full: '<red>That team is already full.'
+
+game:
+  intro:
+    - ''
+    - ' <gradient:#ff6b5e:#ffb35c><b>Guard your bed, break the others</b></gradient>'
+    - ' <gray>As long as your bed stands you come back after every death.'
+    - ' <gray>Collect iron and gold at home, diamonds and emeralds in the middle.'
+    - ''
+  practice: '<gray>You are alone, so all beds stay and nothing counts for the stats. <white>/bw leave</white> ends it.'
+  bed-broken: '<newline><white><b>Bed gone.</b></white> <gray>The bed of <team> was broken by <player>.<newline>'
+  own-bed: '<red>That is your own bed.'
+  cannot-build: '<red>You cannot build here.'
+  cannot-break: '<red>Only blocks placed by players can be broken.'
+  locked-chest: '<red>This chest is locked while its team is still in the game.'
+  disconnected: '<player> <gray>lost the connection.'
+  rejoined: '<player> <gray>is back.'
+  rejoin-hint: '<prefix><gray>Your game is still running. <click:run_command:''/bedwars rejoin''><yellow><u>Click here to get back in</u></yellow></click>'
+  gone: '<player> <gray>left the game.'
+  team-out: '<newline><team> <gray>is out of the game.<newline>'
+  winner: '<newline><team> <gray>wins the game.<newline>'
+  no-winner: '<newline><gray>The game ends without a winner.<newline>'
+  best: ' <yellow><place>.</yellow> <player> <gray>with <white><kills></white> kills'
+  best-one: ' <yellow><place>.</yellow> <player> <gray>with <white><kills></white> kill'
+  again: '<newline><click:run_command:''/bedwars leave''><red><u>Leave</u></red></click> <gray>or wait to be sent back.'
+  event:
+    diamond-2: '<aqua>Diamond</aqua> <gray>generators are now level <white>II</white>.'
+    emerald-2: '<green>Emerald</green> <gray>generators are now level <white>II</white>.'
+    diamond-3: '<aqua>Diamond</aqua> <gray>generators are now level <white>III</white>.'
+    emerald-3: '<green>Emerald</green> <gray>generators are now level <white>III</white>.'
+    beds-gone: '<red>All beds are gone, this life is your last one.'
+    sudden-death: '<red>The border is closing in. Get to the middle.'
+
+deaths:
+  killed: '<player> <gray>was killed by <killer>.<final>'
+  pushed: '<player> <gray>was sent into the void by <killer>.<final>'
+  fell: '<player> <gray>fell into the void.<final>'
+  died: '<player> <gray>died.<final>'
+  final: ' <red><b>Final kill</b>'
+  loot: '<gray>+ <price>'
+
+titles:
+  start: { title: '<team>', subtitle: '<gray>Protect your bed' }
+  respawning: { title: '<red>You died', subtitle: '<gray>Back in <yellow><seconds></yellow>' }
+  respawned: { title: '', subtitle: '<green>Go!' }
+  eliminated: { title: '<red>Out', subtitle: '<gray>Your bed was already gone' }
+  bed-lost: { title: '<red>Your bed is gone', subtitle: '<gray>You will not respawn anymore' }
+  trap: { title: '<red>Intruder', subtitle: '<gray>Your trap <trap> went off' }
+  sudden-death: { title: '<red>Sudden death', subtitle: '<gray>The border is closing in' }
+  won: { title: '<gradient:#ff6b5e:#ffb35c><b>You won</b></gradient>', subtitle: '' }
+  over: { title: '<red>Game over', subtitle: '' }
+
+events:
+  diamond-2: Diamond II
+  emerald-2: Emerald II
+  diamond-3: Diamond III
+  emerald-3: Emerald III
+  beds-gone: Beds gone
+  sudden-death: Sudden death
+  end: Game ends
+
+generators:
+  diamond: ['<aqua><b>Diamond</b> <white><level>', '<gray>Next in <yellow><seconds></yellow>s']
+  emerald: ['<green><b>Emerald</b> <white><level>', '<gray>Next in <yellow><seconds></yellow>s']
+
+keepers:
+  shop: '<yellow><b>Item Shop'
+  upgrades: '<aqua><b>Team Upgrades'
+
+traps:
+  stepped-in: '<red>You walked into a trap.'
+
+shop:
+  title: Item Shop
+  quick-buy: '<yellow>Quick Buy'
+  tiered: '<item> <gray>(level <level>)'
+  lore: ['', '<gray>Price: <price>']
+  lore-buy: '<yellow>Click to buy'
+  lore-too-poor: '<red>You cannot afford this'
+  lore-owned: '<green>You already have this'
+  bought: '<gray>You bought <item>.'
+  too-poor: '<red>You cannot afford this.'
+  no-room: '<red>There is no room in your inventory.'
+  owned: '<red>You already have this or something better.'
+
+upgrades:
+  title: Team Upgrades
+  level: '<dark_gray>Level <level>: <price>'
+  level-done: '<green>Level <level>: bought'
+  slot: '<gray>Trap <slot>: <trap>'
+  empty: '<dark_gray>empty'
+  bought: '<white><player></white> <gray>bought <upgrade>.'
+  maxed: '<red>There is nothing left to buy here.'
+
+board:
+  title: '<gradient:#ff6b5e:#ffb35c><b>BEDWARS'
+  lobby:
+    - '<dark_gray><date>'
+    - ''
+    - '<gray>Map: <white><arena>'
+    - '<gray>Mode: <mode>'
+    - '<gray>Players: <white><players>/<max>'
+    - ''
+    - '<status>'
+  waiting: '<yellow>Waiting for players'
+  starting: '<yellow>Starting in <white><seconds>'
+  # <teams> stands for one line per team
+  playing:
+    - '<dark_gray><date>'
+    - ''
+    - '<white><event> <gray>in <yellow><time>'
+    - ''
+    - '<teams>'
+    - ''
+    - '<gray>Kills: <white><kills>'
+    - '<gray>Final kills: <white><finals>'
+    - '<gray>Beds: <white><beds>'
+  no-event: 'Nothing left'
+  team: '<team> <status><you>'
+  you: ' <dark_gray>you'
+  bed: '<green>✔'
+  no-bed: '<yellow><players>'
+  out: '<red>✘'
+
+spectate:
+  started: '<prefix><gray>You are watching. <click:run_command:''/bedwars leave''><red><u>Leave</u></red></click>'
+  out: '<gray>You can keep watching or <click:run_command:''/bedwars leave''><red><u>leave</u></red></click>.'
+
+chat:
+  lobby: '<gray><player>: <white><message>'
+  team: '<dark_gray>[<gray>Team</gray>]</dark_gray> <player><gray>: <white><message>'
+  all: '<player><gray>: <white><message>'
+
+play:
+  title: Play Bedwars
+  mode-lore: ['<gray>Maps: <white><arenas>', '<gray>Playing now: <white><players>']
+  arena: '<yellow><arena>'
+  arena-lore: ['<gray>Teams: <white><teams>', '<gray>Mode: <mode>', '<gray>Playing now: <white><players>', '', '<yellow>Click to play']
+  random: '<yellow>Any map'
+  random-lore: ['<gray>Takes the fullest lobby there is', '', '<yellow>Click to play']
+
+stats:
+  player:
+    - '<newline> <yellow><b><player></b>'
+    - ' <gray>Games: <white><games></white>  Wins: <white><wins></white>  Losses: <white><losses>'
+    - ' <gray>Kills: <white><kills></white>  Final kills: <white><finals></white>  Deaths: <white><deaths></white>  K/D: <white><ratio>'
+    - ' <gray>Beds broken: <white><beds><newline>'
+  none: '<red><player> has not finished a game yet.'
+  empty: '<red>There are no stats yet.'
+  unavailable: '<red>Stats are not available right now.'
+  top-title: '<newline> <yellow><b>Most <stat></b>'
+  top-line: ' <gray><place>. <white><player></white> <dark_gray>- <yellow><value>'
+  names:
+    wins: wins
+    kills: kills
+    finals: final kills
+    beds: beds broken
+    games: games
+
+admin:
+  started: '<prefix><gray>The game starts in a few seconds.'
+  skipped: '<prefix><gray>Skipped ahead to <white><event></white>.'
+  stopped: '<prefix><gray>The game was stopped.'
+  lobby-set: '<prefix><gray>Players now come here after a game.'
+  reloaded: '<prefix><gray>Reloaded, <white><arenas></white> arenas are ready. Running games keep their old settings.'
+  reloaded-one: '<prefix><gray>Reloaded, <white><arenas></white> arena is ready. Running games keep their old settings.'
+
+errors:
+  only-players: '<red>Only players can do that.'
+  dead: '<red>You have to respawn first.'
+  not-online: '<red>That player is not online.'
+  busy: '<prefix><red>Leave what you are in first with <white>/bw leave</white>.'
+  no-arena: '<prefix><red>There is no arena like that.'
+  all-full: '<prefix><red>All games are full right now, try again in a moment.'
+  cannot-follow: '<prefix><red><player> is not in a lobby with a free place.'
+  nothing-to-rejoin: '<prefix><red>There is no game you can go back to.'
+  not-running: '<prefix><red>There is no running game.'
+  not-in-lobby: '<prefix><red>You have to be in a lobby for that.'
+  not-in-game: '<prefix><red>You are not in a game.'
+  leave-first: '<prefix><red>Use <white>/bw leave</white> to get out of the game.'
+  world: '<prefix><red>The map could not be loaded, please tell an admin.'
+  crashed: '<prefix><red>Something went wrong and the game had to be stopped.'
+
+setup:
+  intro:
+    - ''
+    - ' <yellow><b>Setting up <arena></b>'
+    - ' <gray>Pick a team with the wool, then use the tools in your hotbar.'
+    - ' <gray>Most of them save the place <white>you are standing at</white> and where you look.'
+    - ' <gray>The star shows what is still missing and saves the arena.'
+    - ''
+  opening: '<prefix><gray>Opening <white><arena></white>...'
+  bad-name: '<prefix><red>Names can only have small letters, numbers, - and _.'
+  exists: '<prefix><red><arena> already exists. Use <white>/bw setup edit <arena></white>.'
+  locked: '<prefix><red>Somebody is already working on <arena>.'
+  no-import: '<prefix><red>There is no world in <white>plugins/Bedwars/import/<folder></white>.'
+  how-to-leave: '<prefix><red>Save with <white>/bw setup save</white> or leave through the star in your hotbar.'
+  not-editing: '<prefix><red>You are not setting up an arena.'
+  renamed: '<prefix><gray>The arena is now called <white><arena></white>.'
+  team: '<gray>You are now placing things for <team>.'
+  placed: '<gray>Updated <tool> <dark_gray>(<team>)'
+  click-bed: '<red>Click the bed of the team with this.'
+  confirm-discard: '<red>Hold shift while you click to throw everything away.'
+  saved: '<prefix><green><arena> is saved and ready to play.'
+  saved-unfinished: '<prefix><yellow><arena> is saved, but <count> things are still missing.'
+  saved-unfinished-one: '<prefix><yellow><arena> is saved, but <count> thing is still missing.'
+  failed: '<prefix><red>Something went wrong while closing <arena>, the console knows more.'
+  no-ground: '<red>There is no ground below you.'
+  discarded: '<prefix><gray>Nothing was saved.'
+  complete: '<green>Everything is there'
+  unused: '<dark_gray>Not used'
+  missing-for-team: '<team><gray>: <missing>'
+  missing:
+    teams: '<red>at least two teams'
+    lobby: '<red>the lobby'
+    spectator: '<red>the spectator point'
+    sizes: '<red>at least one team size'
+    spawn: '<red>spawn'
+    bed: '<red>bed'
+    forge: '<red>forge'
+    shop: '<red>item shop'
+    upgrades: '<red>upgrade shop'
+  tools:
+    team: 'Team'
+    spawn: '<green>Spawn'
+    bed: '<red>Bed'
+    forge: '<white>Forge'
+    shop: '<yellow>Item shop'
+    upgrades: '<aqua>Upgrade shop'
+    diamond: '<aqua>Diamond generator'
+    emerald: '<green>Emerald generator'
+    menu: '<light_purple>Arena menu'
+  lore:
+    team: ['<gray>Right click to pick the team you are placing']
+    spawn: ['<gray>Right click where the team starts']
+    bed: ['<gray>Right click the bed of the team']
+    forge: ['<gray>Right click where iron and gold appear']
+    shop: ['<gray>Right click where the shopkeeper stands']
+    upgrades: ['<gray>Right click where the upgrade keeper stands']
+    diamond: ['<gray>Right click to add one here', '<gray>Again at the same place removes it']
+    emerald: ['<gray>Right click to add one here', '<gray>Again at the same place removes it']
+    menu: ['<gray>Lobby, team sizes, checklist and saving']
+  menu:
+    title: Setting up <arena>
+    checklist: '<yellow>Still missing'
+    lobby: '<yellow>Lobby'
+    lobby-lore: ['<gray>Click to put the waiting lobby where you stand']
+    spectator: '<yellow>Spectator point'
+    spectator-lore: ['<gray>Click to send dead players to where you are now']
+    min-players: '<yellow>Players needed: <white><count>'
+    min-players-lore: ['<gray>Left click for one more, right click for one less']
+    size: '<mode>'
+    size-lore: ['<gray>Click to switch this mode on or off']
+    time: '<yellow>Time of day: <white><time>'
+    time-lore: ['<gray>Click to change it']
+    clear-team: '<red>Remove team <team>'
+    clear-team-lore: ['<gray>Forgets everything placed for this team']
+    enabled: '<green>Open for players'
+    enabled-lore: ['<gray>Click to close the arena']
+    disabled: '<red>Closed for players'
+    disabled-lore: ['<gray>Click to open the arena']
+    save: '<green>Save and leave'
+    save-lore: ['<gray>Blocks you changed are saved too']
+    discard: '<red>Leave without saving'
+    discard-lore: ['<gray>Shift click to throw your changes away']

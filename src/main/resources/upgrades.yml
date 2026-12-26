@@ -1,0 +1,47 @@
+# one price in diamonds for every level
+upgrades:
+  sharpness:
+    name: <aqua>Honed Blades
+    icon: IRON_SWORD
+    lore: ['<gray>Sharpness on every sword of your team.']
+    prices: [4]
+  protection:
+    name: <aqua>Thick Plates
+    icon: IRON_CHESTPLATE
+    lore: ['<gray>Protection on all of your team''s armor.']
+    prices: [2, 4, 8, 16]
+  haste:
+    name: <aqua>Quick Hands
+    icon: GOLDEN_PICKAXE
+    lore: ['<gray>Permanent haste for your team.']
+    prices: [2, 4]
+  forge:
+    name: <aqua>Hotter Forge
+    icon: BLAST_FURNACE
+    lore: ['<gray>More iron and gold at your base.', '<gray>Level three also makes emeralds.']
+    prices: [2, 4, 6, 8]
+  healing:
+    name: <aqua>Healing Ground
+    icon: BEACON
+    lore: ['<gray>Your team regenerates inside its base.']
+    prices: [1]
+
+# in diamonds, for the first, second and third trap in the queue
+trap-prices: [1, 2, 4]
+traps:
+  alarm:
+    name: <red>Alarm
+    icon: BELL
+    lore: ['<gray>Makes the intruder glow for everybody.']
+  slowness:
+    name: <red>Tar Pit
+    icon: COBWEB
+    lore: ['<gray>Slows and blinds the intruder.']
+  fatigue:
+    name: <red>Heavy Arms
+    icon: IRON_PICKAXE
+    lore: ['<gray>The intruder can barely break blocks.']
+  counter:
+    name: <red>Home Advantage
+    icon: FEATHER
+    lore: ['<gray>Speed and jump boost for everybody at home.']

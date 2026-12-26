@@ -1,0 +1,78 @@
+# how many games can run at the same time, every one of them has its own world
+max-games: 8
+
+# where players go after a game, set it with /bw setlobby. empty sends them back to where they joined from
+lobby:
+  spawn: ''
+  countdown: 30
+  countdown-when-full: 10
+
+database:
+  # sqlite needs nothing else, mysql uses the settings below
+  type: sqlite
+  host: localhost
+  port: 3306
+  name: bedwars
+  username: root
+  password: ''
+
+game:
+  respawn-seconds: 5
+  respawn-protection-seconds: 3
+  # how long a player who lost the connection can come back while their bed stands
+  rejoin-seconds: 120
+  # a kill still counts for the last attacker this long, also when the victim falls into the void
+  kill-credit-seconds: 12
+  end-seconds: 12
+  # distance from the team spawn that counts as the base, for traps, healing and team chests
+  base-radius: 14
+  trap-cooldown-seconds: 20
+
+building:
+  # blocks around the outermost point of the arena, above the spawns and down to the kill height
+  margin: 20
+  height: 35
+  void-depth: 25
+  # nothing can be built this close to spawns, generators and shopkeepers
+  protect-radius: 2.5
+
+generators:
+  # seconds between two items, the first line is the start and every forge upgrade moves one line down
+  forge:
+    - { iron: 1.2, gold: 7, emerald: 0 }
+    - { iron: 0.8, gold: 5, emerald: 0 }
+    - { iron: 0.6, gold: 3.5, emerald: 0 }
+    - { iron: 0.6, gold: 3.5, emerald: 50 }
+    - { iron: 0.4, gold: 2.2, emerald: 35 }
+  # seconds per item for level one, two and three
+  diamond: [30, 24, 14]
+  emerald: [56, 42, 28]
+  # generators pause when this many of their items lie on the ground
+  limits:
+    iron: 48
+    gold: 12
+    diamond: 4
+    emerald: 2
+
+# seconds after the start
+timeline:
+  diamond-2: 300
+  emerald-2: 600
+  diamond-3: 900
+  emerald-3: 1200
+  beds-gone: 1500
+  sudden-death: 1800
+  end: 2400
+
+sudden-death:
+  # the border closes in until this much is left
+  border-size: 20
+  shrink-seconds: 240
+
+specials:
+  fireball-power: 2.0
+  fireball-cooldown-ticks: 12
+  tnt-fuse-ticks: 50
+  bridge-length: 24
+  # how much of the damage players take from their own explosions, so they can jump with them
+  own-explosion-damage: 0.25
